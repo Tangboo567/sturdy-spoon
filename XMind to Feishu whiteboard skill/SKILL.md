@@ -5,7 +5,7 @@ description: 将腾讯文档导出的思维导图或标准 XMind（.xmind）迁�
 
 # XMind 转飞书可编辑画板
 
-使用 `XMind to Feishu whiteboard skill/scripts/migrator.py` 把 XMind 拆成主题树和独立图片，再重建为飞书画板原生节点。脚本的本地构建仅依赖 Python 标准库；写入飞书时调用 `lark-cli`，不会接触或保存 OAuth 凭据。
+使用 `scripts/migrator.py` 把 XMind 拆成主题树和独立图片，再重建为飞书画板原生节点。脚本的本地构建仅依赖 Python 标准库；写入飞书时调用 `lark-cli`，不会接触或保存 OAuth 凭据。
 
 ## 安全边界
 
@@ -19,7 +19,7 @@ description: 将腾讯文档导出的思维导图或标准 XMind（.xmind）迁�
 ## 前置检查
 
 1. 确认源文件存在，扩展名为 `.xmind`，且是有效 ZIP/XMind 包。
-2. 将本 `SKILL.md` 所在目录记为 `SKILL_ROOT`，脚本路径为 `SKILL_ROOT/XMind to Feishu whiteboard skill/scripts/migrator.py`。
+2. 将本 `SKILL.md` 所在目录记为 `SKILL_ROOT`，脚本路径为 `SKILL_ROOT/scripts/migrator.py`。
 3. 只做本地构建时仅需 Python 3；写入飞书时还需 `lark-cli`。
 4. 执行任何飞书命令前，使用与当前 CLI 版本匹配的内置指引：
 
@@ -47,7 +47,7 @@ lark-cli auth check \
 使用与任务唯一对应的输出目录：
 
 ```bash
-python3 "$SKILL_ROOT/XMind to Feishu whiteboard skill/scripts/migrator.py" build \
+python3 "$SKILL_ROOT/scripts/migrator.py" build \
   "/absolute/path/source.xmind" \
   --output "/absolute/path/migration-output/task-name"
 ```
@@ -86,7 +86,7 @@ lark-cli docs +create \
 只向刚创建或已确认空白的画板执行：
 
 ```bash
-python3 "$SKILL_ROOT/XMind to Feishu whiteboard skill/scripts/migrator.py" push \
+python3 "$SKILL_ROOT/scripts/migrator.py" push \
   "/absolute/path/migration-output/task-name" \
   --doc-id "DOCX_TOKEN" \
   --board-token "WHITEBOARD_TOKEN" \
