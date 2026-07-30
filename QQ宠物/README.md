@@ -1,4 +1,4 @@
-# QQ宠物无限元宝版（mac）
+# QQ宠物-无限元宝版（mac）
 下载地址：https://github.com/Tangboo567/sturdy-spoon/releases/tag/QQ%E5%AE%A0%E7%89%A9
 ## 资源说明
 本项目基于原始资源包进行优化，特此感谢，原始版地址：https://github.com/xuemian168/qqpet_automation/releases
